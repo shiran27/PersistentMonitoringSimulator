@@ -39,7 +39,7 @@ end
 
 % ------------------------------------------------------------------------------------------
 function classFigure(name, occ, R0, T, ~, A, B, outDir)
-% R_i(t), J_i(t), the monitoring profiles u_ia(t) and the activity v_i(t) of one target
+% R_i(t), J_i(t), the monitoring profiles u_ib(t) and the activity v_i(t) of one target
 [tb, Rb, zs, rs] = trajectory(R0, A, B, T, occ);
 t = linspace(0, T, 4001)';
 R = interp1(tb, Rb, t);
@@ -86,9 +86,9 @@ if ~strcmp(name, 'avoided')
             text(e, a + 0.42, sprintf('$d_{%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
         end
     end
-    ylim([0.4, n + 0.75]); yticks(1:n); yticklabels(compose('$a_%d$', 1:n));
+    ylim([0.4, n + 0.75]); yticks(1:n); yticklabels(compose('$b_%d$', 1:n));
     xlabel('Time: $t$', 'Interpreter', 'latex'); ylabel('Agent', 'Interpreter', 'latex');
-    title('(c) Monitoring profiles $u_{ia}(t)$', 'Interpreter', 'latex', 'FontWeight', 'normal');
+    title('(c) Monitoring profiles $u_{ib}(t)$', 'Interpreter', 'latex', 'FontWeight', 'normal');
     style(gca, T);
     % (d) activity
     nexttile; hold on; grid on; box on;
