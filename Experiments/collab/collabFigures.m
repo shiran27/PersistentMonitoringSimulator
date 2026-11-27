@@ -1,8 +1,8 @@
 function collabFigures(outDir)
 % Illustrative figures of the collaboration paper (W. Getts and S. Welikala, in preparation),
 % written as vector PDFs to outDir (default: results/collab/):
-%   fig_class_avoided/visited/abandoned/traded.pdf  uncertainty dynamics of the four target
-%       classes of Sec. III, computed exactly with the recursion of Lemma 1
+%   fig_class_avoided/visited/abandoned/traded/passed.pdf  uncertainty dynamics of the five
+%       target classes of Sec. III, computed exactly with the recursion of Lemma 1
 %       (CollabTargetCost.lindley); A_i = 1 and B_i = 1.5 for every agent
 %   fig_neighborhoods.pdf  agent neighborhoods and cost sets under ED-RHC and Collab-ED-RHC
 %   fig_setups.pdf         the eight benchmark configurations (Configurations/Legacy) with the
@@ -21,7 +21,8 @@ classes = {
     'avoided',   zeros(0, 2),                         3, 5, 'none'
     'visited',   [1 Inf; 2 Inf; 3 Inf],               3, 5, 'arrive'
     'abandoned', [-Inf 1; -Inf 2; -Inf 3],            5, 5, 'depart'
-    'traded',    [-Inf 2; -Inf 2.5; 3.5 Inf; 4 Inf],  3, 5, 'both'};
+    'traded',    [-Inf 2; -Inf 2.5; 3.5 Inf; 4 Inf],  3, 5, 'both'
+    'passed',    [1 3; 1.5 3.5],                      2, 5, 'pass'};
 for c = 1:size(classes, 1)
     classFigure(classes{c, :}, A, B, outDir);
 end
