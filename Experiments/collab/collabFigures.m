@@ -81,10 +81,10 @@ if ~strcmp(name, 'avoided')
         s = max(occ(a, 1), 0); e = min(occ(a, 2), T);
         patch([s e e s], a + [-0.3 -0.3 0.3 0.3], cols(a, :), 'EdgeColor', 'none', 'FaceAlpha', 0.85);
         if isfinite(occ(a, 1)) && occ(a, 1) > 0
-            text(s, a + 0.42, sprintf('$\\bar d_{%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
+            text(s, a + 0.42, sprintf('$\\check d_{%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
         end
         if isfinite(occ(a, 2))
-            text(e, a + 0.42, sprintf('$d_{%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
+            text(e, a + 0.42, sprintf('$\\hat d_{%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
         end
     end
     ylim([0.4, n + 0.75]); yticks(1:n); yticklabels(compose('$b_%d$', 1:n));
@@ -150,8 +150,8 @@ end
 end
 
 function markTimes(zs, rs, t, y, panel)
-% the zero-hitting times (z_i, z_i') and the restart time (bar z_i)
-names = {'$z_i$', '$z_i''$'};
+% the zero-hitting times (check z_i, check z_i') and the restart time (hat z_i)
+names = {'$\check z_i$', '$\check z_i''$'};
 for k = 1:numel(zs)
     yy = interp1(t, y, zs(k));
     plot(zs(k), yy, 'v', 'MarkerSize', 5, 'MarkerFaceColor', [0.85 0.1 0.1], 'MarkerEdgeColor', 'none');
@@ -164,7 +164,7 @@ for k = 1:numel(rs)
     yy = interp1(t, y, rs(k));
     plot(rs(k), yy, '^', 'MarkerSize', 5, 'MarkerFaceColor', [0.1 0.3 0.85], 'MarkerEdgeColor', 'none');
     if panel ~= "v"
-        text(rs(k), yy + 0.06 * range(ylim), '$\bar z_i$', 'Interpreter', 'latex', 'FontSize', 8, ...
+        text(rs(k), yy + 0.06 * range(ylim), '$\hat z_i$', 'Interpreter', 'latex', 'FontSize', 8, ...
             'Color', [0.1 0.3 0.85], 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
     end
 end
