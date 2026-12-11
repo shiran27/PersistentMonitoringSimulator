@@ -81,10 +81,10 @@ if ~strcmp(name, 'avoided')
         s = max(occ(a, 1), 0); e = min(occ(a, 2), T);
         patch([s e e s], a + [-0.3 -0.3 0.3 0.3], cols(a, :), 'EdgeColor', 'none', 'FaceAlpha', 0.85);
         if isfinite(occ(a, 1)) && occ(a, 1) > 0
-            text(s, a + 0.42, sprintf('$\\check d_{%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
+            text(s, a + 0.42, sprintf('$\\check d_{ib_%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
         end
         if isfinite(occ(a, 2))
-            text(e, a + 0.42, sprintf('$\\hat d_{%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
+            text(e, a + 0.42, sprintf('$\\hat d_{ib_%d}$', a), 'Interpreter', 'latex', 'FontSize', 7, 'HorizontalAlignment', 'center');
         end
     end
     ylim([0.4, n + 0.75]); yticks(1:n); yticklabels(compose('$b_%d$', 1:n));
